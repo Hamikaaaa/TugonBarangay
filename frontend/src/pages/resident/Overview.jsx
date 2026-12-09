@@ -87,12 +87,12 @@ function Overview({ firstName, verified, dashboard, onNavigate, token, user }) {
 
         <div className="relative flex flex-col gap-7 xl:flex-row xl:items-center xl:justify-between">
           {/* Welcome */}
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-medium text-[#41658A]">
               Welcome back, Tugonizen!
             </p>
 
-            <div className="mt-1 flex items-center gap-3">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
               <h1 className="text-4xl font-bold tracking-tight text-[#123F70] sm:text-5xl">
                 {firstName}
               </h1>
@@ -104,7 +104,7 @@ function Overview({ firstName, verified, dashboard, onNavigate, token, user }) {
                 </span>
               )}
               {user?.resident_id && (
-                <span className="mt-2 inline-flex h-7 items-center rounded-full border border-slate-200 bg-white/80 px-3 text-xs font-semibold text-[#55708F]">
+                <span className="mt-2 inline-flex min-h-7 max-w-full items-center rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-semibold leading-tight text-[#55708F] [overflow-wrap:anywhere]">
                   Resident ID: {user.resident_id}
                 </span>
               )}
@@ -116,7 +116,7 @@ function Overview({ firstName, verified, dashboard, onNavigate, token, user }) {
             {statItems.map((stat) => (
               <div
                 key={stat.label}
-                className="min-w-[80px] border-l border-slate-200 pl-4 first:border-l-0 first:pl-0"
+                className="min-w-[80px] border-l-0 pl-0 sm:border-l sm:border-slate-200 sm:pl-4 sm:first:border-l-0 sm:first:pl-0"
               >
                 <p className="text-3xl font-light leading-none tracking-tight text-[#172B4D] sm:text-4xl">
                   {stat.number}
